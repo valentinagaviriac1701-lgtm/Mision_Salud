@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>MISIÓN SALUD — Aventura Médica Educativa</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="app">
+    <!-- Global Audio & Top Controls -->
+    <div id="global-controls" class="global-controls">
+      <button id="btn-toggle-music" class="icon-btn" title="Música de fondo" aria-label="Alternar música">
+        <span class="icon">🎵</span>
+        <span class="label">Música</span>
+      </button>
+      <button id="btn-toggle-sfx" class="icon-btn" title="Efectos de sonido" aria-label="Alternar efectos de sonido">
+        <span class="icon">🔊</span>
+        <span class="label">Sonido</span>
+      </button>
+    </div>
+
+    <!-- 1. PANTALLA DE INICIO -->
+    <section id="screen-start" class="screen active">
+      <div class="start-bg-scene">
+        <div class="hospital-sky"></div>
+        <div class="cloud cloud-1"></div>
+        <div class="cloud cloud-2"></div>
+        <div class="floating-med-icons" aria-hidden="true">
+          <span class="float-icon" style="--d:0s; --x:10%; --y:20%;">💊</span>
+          <span class="float-icon" style="--d:1.2s; --x:85%; --y:18%;">🩺</span>
+          <span class="float-icon" style="--d:2.1s; --x:16%; --y:68%;">🧬</span>
+          <span class="float-icon" style="--d:0.7s; --x:82%; --y:64%;">🩹</span>
+          <span class="float-icon" style="--d:1.7s; --x:50%; --y:12%;">❤️</span>
+        </div>
+        <div class="hospital-building">
+          <div class="hosp-roof-sign">HOSPITAL CENTRAL</div>
+          <div class="hosp-cross">+</div>
+          <div class="hosp-windows">
+            <span></span><span></span><span></span><span></span>
+            <span></span><span></span><span></span><span></span>
+          </div>
+          <div class="hosp-entrance"></div>
+        </div>
+        <div class="ground-strip"></div>
+      </div>
+
+      <div class="start-content">
+        <div class="start-hero-row">
+          <div class="start-mascot-wrap">
+            <canvas id="start-mascot-canvas" width="240" height="270"></canvas>
+            <div class="start-mascot-badge" id="start-dynamic-title">Doctor Alejandro</div>
+          </div>
+          <div class="start-title-card">
+            <div class="badge-pill">VIDEOJUEGO EDUCATIVO DE SALUD</div>
+            <h1 class="game-title">MISIÓN <span>SALUD</span></h1>
+            <p class="game-subtitle">
+              Escoge tu personaje, escribe tu nombre, personaliza tu apariencia y ayuda a cada paciente a recuperarse.
+            </p>
+
+            <!-- Selección rápida al inicio -->
+            <div class="start-quick-setup">
+              <div class="role-selector">
+                <button type="button" class="role-btn start-role-btn active" data-gender="male">
+                  <span class="role-emoji">👨‍⚕️</span>
+                  <span>Doctor</span>
+                </button>
+                <button type="button" class="role-btn start-role-btn" data-gender="female">
+                  <span class="role-emoji">👩‍⚕️</span>
+                  <span>Doctora</span>
+                </button>
+              </div>
+              <input id="input-start-name" class="start-name-input" type="text" maxlength="20" placeholder="Escribe tu nombre (ej: Alejandro o Valeria)" value="Alejandro" />
+            </div>
+
+            <div class="start-actions">
+              <button id="btn-start-game" class="btn btn-primary btn-xl pulse-glow">
+                <span>PERSONALIZAR Y COMENZAR</span>
+                <span class="btn-arrow">▶</span>
+              </button>
+              <button id="btn-continue-game" class="btn btn-secondary btn-lg">
+                <span>IR A ESTACIONES</span>
+              </button>
+            </div>
+            <div class="start-disclaimer">
+              ⚕️ Contenido educativo supervisado. Nunca reemplaza la evaluación de un profesional de la salud.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. CREACIÓN Y PERSONALIZACIÓN DEL PERSONAJE -->
+    <section id="screen-creator" class="screen">
+      <div class="creator-container">
+        <header class="screen-header">
+          <button id="btn-creator-back" class="btn btn-ghost">← Volver</button>
+          <div>
+            <h2>Crea tu Personaje Médico</h2>
+            <p>Tu apariencia y tu bata blanca te acompañarán en todas las misiones.</p>
+          </div>
+          <div class="spacer"></div>
+        </header>
+
+        <div class="creator-grid">
+          <!-- Preview Card -->
+          <div class="card creator-preview-card">
+            <div class="preview-stage">
+              <div class="preview-spotlight"></div>
+              <canvas id="creator-preview-canvas" width="280" height="320"></canvas>
+            </div>
+            <div class="dynamic-title-badge" id="creator-dynamic-title">Doctor ...</div>
+            <p class="coat-note">🥼 Bata blanca médica permanente</p>
+          </div>
+
+          <!-- Options Panel -->
+          <div class="card creator-options-card">
+            <div class="form-group">
+              <label>Elige tu rol</label>
+              <div class="role-selector">
+                <button type="button" class="role-btn active" data-gender="male">
+                  <span class="role-emoji">👨‍⚕️</span>
+                  <span>Doctor</span>
+                </button>
+                <button type="button" class="role-btn" data-gender="female">
+                  <span class="role-emoji">👩‍⚕️</span>
+                  <span>Doctora</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="input-doctor-name">Escribe tu nombre</label>
+              <input id="input-doctor-name" type="text" maxlength="20" placeholder="Ej: Alejandro o Valeria" value="Alejandro" />
+            </div>
+
+            <div class="form-group">
+              <label>Tonalidad de piel</label>
+              <div id="picker-skin" class="swatch-row"></div>
+            </div>
+
+            <div class="form-group">
+              <label>Color de cabello</label>
+              <div id="picker-hair-color" class="swatch-row"></div>
+            </div>
+
+            <div class="form-group">
+              <label>Estilo de cabello (corto, largo, liso, ondulado, rizado)</label>
+              <div id="picker-hair-style" class="chip-grid"></div>
+            </div>
+
+            <div class="form-group">
+              <label>Accesorios médicos</label>
+              <div id="picker-accessories" class="chip-grid"></div>
+            </div>
+
+            <div class="creator-footer">
+              <button id="btn-save-character" class="btn btn-primary btn-lg">
+                Ir a las Estaciones Médicas ▶
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. MENÚ DE ESTACIONES MÉDICAS -->
+    <section id="screen-hub" class="screen">
+      <div class="hub-container">
+        <header class="hub-topbar card">
+          <div class="hub-doctor-info">
+            <canvas id="hub-avatar-canvas" width="64" height="64"></canvas>
+            <div>
+              <div id="hub-doctor-title" class="hub-doctor-name">Doctor Alejandro</div>
+              <div class="hub-progress-wrap">
+                <div class="progress-bar-bg">
+                  <div id="hub-progress-fill" class="progress-bar-fill" style="width: 0%"></div>
+                </div>
+                <span id="hub-progress-text" class="progress-text">0% completado</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="hub-stats">
+            <div class="stat-pill" title="Puntuación total">
+              <span>🏆</span>
+              <div>
+                <small>Puntos</small>
+                <strong id="stat-total-points">0</strong>
+              </div>
+            </div>
+            <div class="stat-pill" title="Estrellas ganadas">
+              <span>⭐</span>
+              <div>
+                <small>Estrellas</small>
+                <strong id="stat-total-stars">0</strong>
+              </div>
+            </div>
+            <div class="stat-pill" title="Récord en una misión">
+              <span>⚡</span>
+              <div>
+                <small>Récord</small>
+                <strong id="stat-high-score">0</strong>
+              </div>
+            </div>
+            <button id="btn-open-rewards" class="btn btn-accent">
+              🏅 Medallas (<span id="stat-medal-count">0</span>)
+            </button>
+            <button id="btn-edit-character" class="btn btn-ghost" title="Personalizar personaje">
+              ✏️ Personaje
+            </button>
+          </div>
+        </header>
+
+        <div class="hub-intro">
+          <h2>Centro Médico — Selecciona una Estación</h2>
+          <p>Cada estación tiene pacientes con historias únicas, escenarios propios y desafíos educativos.</p>
+        </div>
+
+        <div id="stations-grid" class="stations-grid"></div>
+      </div>
+    </section>
+
+    <!-- 4. LISTA DE MISIONES DE LA ESTACIÓN & BRIEFING -->
+    <section id="screen-briefing" class="screen">
+      <div class="briefing-container">
+        <header class="screen-header">
+          <button id="btn-briefing-back" class="btn btn-ghost">← Estaciones</button>
+          <div>
+            <h2 id="briefing-station-title">Estación</h2>
+            <p id="briefing-station-desc"></p>
+          </div>
+          <div class="spacer"></div>
+        </header>
+
+        <div id="mission-selector-tabs" class="mission-tabs"></div>
+
+        <div class="briefing-layout">
+          <div class="card patient-case-card">
+            <div class="patient-visual-box">
+              <canvas id="briefing-patient-canvas" width="200" height="220"></canvas>
+              <div class="patient-status-tag sick">Requiere atención</div>
+            </div>
+            <div class="patient-details">
+              <div class="case-badge">CASO CLÍNICO</div>
+              <h3 id="brief-patient-name">Paciente</h3>
+              <p id="brief-case-desc" class="case-story"></p>
+              <div class="symptoms-box">
+                <strong>🩺 Síntomas:</strong>
+                <span id="brief-symptoms"></span>
+              </div>
+              <div class="objective-box">
+                <strong>🎯 Objetivo de la misión:</strong>
+                <span id="brief-objective"></span>
+              </div>
+            </div>
+          </div>
+
+          <div class="card mission-checklist-card">
+            <h3>Preparación de la Misión</h3>
+            <div class="checklist-section">
+              <h4 class="good-title">✅ Objetos a recolectar</h4>
+              <div id="brief-collect-list" class="item-pill-list"></div>
+            </div>
+            <div class="checklist-section">
+              <h4 class="bad-title">⚠️ Obstáculos a evitar</h4>
+              <div id="brief-avoid-list" class="item-pill-list"></div>
+            </div>
+            <div class="mission-meta-row">
+              <div class="meta-box">
+                <span>⏱️ Duración / Meta</span>
+                <strong id="brief-time-goal">45s</strong>
+              </div>
+              <div class="meta-box">
+                <span>🎁 Recompensa</span>
+                <strong id="brief-reward">+Estrellas y Medalla</strong>
+              </div>
+            </div>
+
+            <div class="controls-hint">
+              🎮 <strong>Controles:</strong> Flechas direccionales (⬅️ ➡️ ⬆️) o <strong>Clic izquierdo</strong> del mouse para moverte y saltar.
+            </div>
+
+            <button id="btn-launch-mission" class="btn btn-primary btn-xl full-width">
+              INICIAR MISIÓN ▶
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. PANTALLA DE JUEGO (RUNNER 3D-PERSPECTIVA + EVOLUCIÓN DEL PACIENTE) -->
+    <section id="screen-game" class="screen">
+      <div class="game-shell">
+        <!-- Top HUD -->
+        <div class="game-hud">
+          <div class="hud-left">
+            <button id="btn-quit-mission" class="btn btn-ghost btn-sm">✕ Salir</button>
+            <div class="hud-doctor-chip">
+              <span id="hud-doctor-name">Dr.</span>
+              <span id="hud-station-badge" class="station-chip">Urgencias</span>
+            </div>
+          </div>
+
+          <div class="hud-center">
+            <div class="hud-stat">
+              <small>PUNTOS</small>
+              <strong id="hud-score">0</strong>
+            </div>
+            <div class="hud-stat">
+              <small>OBJETIVO</small>
+              <strong id="hud-progress">0 / 8</strong>
+            </div>
+            <div class="hud-stat">
+              <small>TIEMPO</small>
+              <strong id="hud-timer">45s</strong>
+            </div>
+            <div class="hud-hearts" id="hud-hearts" title="Evaluación / Salud de la misión">❤️❤️❤️</div>
+          </div>
+
+          <!-- Live Patient Evolution Mini-Widget -->
+          <div class="hud-patient-evolution">
+            <canvas id="hud-patient-canvas" width="56" height="56"></canvas>
+            <div class="hud-patient-info">
+              <small id="hud-patient-name">Paciente</small>
+              <span id="hud-patient-state" class="evo-badge sick">Con síntomas</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Alert Banner for Mistakes / Tips -->
+        <div id="game-alert-banner" class="game-alert hidden"></div>
+
+        <!-- 3D Perspective Game Canvas -->
+        <div class="canvas-stage">
+          <canvas id="game-canvas" width="960" height="540"></canvas>
+
+          <!-- Mobile / Mouse On-screen Controls -->
+          <div class="touch-controls">
+            <button id="ctrl-left" class="touch-btn" aria-label="Mover izquierda">⬅️</button>
+            <button id="ctrl-jump" class="touch-btn touch-jump" aria-label="Saltar">⬆️ SALTAR</button>
+            <button id="ctrl-right" class="touch-btn" aria-label="Mover derecha">➡️</button>
+          </div>
+        </div>
+
+        <!-- Target Reminder Footer -->
+        <div class="hud-footer">
+          <div id="hud-targets-bar" class="hud-targets-bar"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5B. SIMULACRO DE PROCEDIMIENTO CLÍNICO CON LO RECOLECTADO -->
+    <section id="screen-procedure" class="screen">
+      <div class="procedure-container">
+        <header class="screen-header">
+          <button id="btn-procedure-back" class="btn btn-ghost">← Estaciones</button>
+          <div>
+            <h2>🩺 Simulacro de Atención al Paciente</h2>
+            <p id="procedure-subtitle">Aplica al paciente los insumos y medicamentos que lograste recolectar.</p>
+          </div>
+          <div class="special-score-pill">
+            Recuperación: <strong id="procedure-pct">0%</strong>
+          </div>
+        </header>
+
+        <div class="card procedure-stage-card">
+          <div class="procedure-scene">
+            <div class="proc-char-box">
+              <canvas id="proc-doctor-canvas" width="170" height="195"></canvas>
+              <span class="proc-char-label" id="proc-doctor-label">Doctor</span>
+            </div>
+
+            <div class="proc-action-center">
+              <div id="proc-action-fx" class="proc-action-fx">🩺</div>
+              <div class="proc-health-wrap">
+                <div class="proc-health-bar">
+                  <div id="proc-health-fill" class="proc-health-fill" style="width: 15%"></div>
+                </div>
+                <small id="proc-health-label">Esperando atención...</small>
+              </div>
+              <p id="proc-narrative" class="proc-narrative">
+                Selecciona los insumos recolectados en la bandeja para atender al paciente.
+              </p>
+            </div>
+
+            <div class="proc-char-box">
+              <canvas id="proc-patient-canvas" width="170" height="195"></canvas>
+              <span class="proc-char-label" id="proc-patient-label">Paciente</span>
+            </div>
+          </div>
+
+          <div class="procedure-tray-wrap">
+            <h4>🧰 Bandeja de Insumos Recolectados</h4>
+            <div id="procedure-tray" class="procedure-tray"></div>
+          </div>
+
+          <div class="procedure-footer">
+            <button id="btn-procedure-finish" class="btn btn-primary btn-lg">
+              Finalizar Atención ▶
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. EXPERIENCIA ESPECIAL: BACTERIOLOGÍA & FARMACIA/DROGUERÍA -->
+    <section id="screen-special" class="screen">
+      <div class="special-container">
+        <header class="screen-header">
+          <button id="btn-special-back" class="btn btn-ghost">← Volver</button>
+          <div>
+            <h2 id="special-title">Laboratorio Especial</h2>
+            <p id="special-subtitle"></p>
+          </div>
+          <div class="special-score-pill">
+            Puntos: <strong id="special-score">0</strong> | Reto <strong id="special-step">1/3</strong>
+          </div>
+        </header>
+
+        <div id="special-alert" class="game-alert hidden"></div>
+
+        <div id="special-stage" class="card special-stage-card"></div>
+      </div>
+    </section>
+
+    <!-- 7. PANTALLA DE RESULTADO (VICTORIA / DERROTA & EVOLUCIÓN DEL PACIENTE) -->
+    <section id="screen-result" class="screen">
+      <div class="card result-card">
+        <div id="result-badge" class="result-badge">¡MISIÓN COMPLETADA!</div>
+        <h2 id="result-title">¡Excelente trabajo!</h2>
+
+        <div class="result-patient-showcase">
+          <canvas id="result-patient-canvas" width="180" height="200"></canvas>
+          <div class="result-patient-msg">
+            <h3 id="result-patient-name">Paciente</h3>
+            <p id="result-patient-evolution-text"></p>
+            <div id="result-error-details" class="error-details hidden"></div>
+          </div>
+        </div>
+
+        <div class="result-stars" id="result-stars">⭐⭐⭐</div>
+
+        <div class="result-stats-row">
+          <div class="res-stat">
+            <span>Puntuación</span>
+            <strong id="result-score">0</strong>
+          </div>
+          <div class="res-stat">
+            <span>Correctos</span>
+            <strong id="result-correct">0</strong>
+          </div>
+          <div class="res-stat">
+            <span>Errores</span>
+            <strong id="result-mistakes">0</strong>
+          </div>
+        </div>
+
+        <div id="result-unlock-banner" class="unlock-banner hidden"></div>
+
+        <div class="result-actions">
+          <button id="btn-result-retry" class="btn btn-secondary">🔄 Reintentar / Corregir</button>
+          <button id="btn-result-hub" class="btn btn-primary">🏥 Volver a Estaciones</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- MODAL DE MEDALLAS Y RECOMPENSAS -->
+    <div id="modal-rewards" class="modal hidden" role="dialog" aria-modal="true">
+      <div class="modal-backdrop"></div>
+      <div class="card modal-content">
+        <div class="modal-header">
+          <h3>🏅 Medallas, Récords y Desbloqueables</h3>
+          <button id="btn-close-rewards" class="btn btn-ghost btn-sm">✕</button>
+        </div>
+        <div id="rewards-grid" class="rewards-grid"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/audio.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/avatar.js"></script>
+  <script src="js/engine.js"></script>
+  <script src="js/minigames.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
